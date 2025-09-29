@@ -1,6 +1,6 @@
 package com.web3.exchange.spot.wallet.service;
 
-import com.web3.exchange.common.CurrencyEnum;
+import com.web3.exchange.common.SymbolEnum;
 import com.web3.exchange.spot.wallet.mapper.WalletMapper;
 import com.web3.exchange.spot.wallet.model.WalletModel;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,7 +22,7 @@ public class WalletService {
 
         WalletModel btcWallet = new WalletModel();
         btcWallet.setUserId(userId);
-        btcWallet.setCurrency(CurrencyEnum.BTC.getDescription());
+        btcWallet.setSymbol(SymbolEnum.BTC.getDescription());
         btcWallet.setTotal(BigDecimal.ZERO);
         btcWallet.setAvailable(BigDecimal.ZERO);
         btcWallet.setReserved(BigDecimal.ZERO);
@@ -30,15 +30,15 @@ public class WalletService {
 
         WalletModel usdtWallet = new WalletModel();
         usdtWallet.setUserId(userId);
-        usdtWallet.setCurrency(CurrencyEnum.USDT.getDescription());
+        usdtWallet.setSymbol(SymbolEnum.USDT.getDescription());
         usdtWallet.setTotal(BigDecimal.ZERO);
         usdtWallet.setAvailable(BigDecimal.ZERO);
         usdtWallet.setReserved(BigDecimal.ZERO);
         usdtWallet.setUpdatedAt(now);
 
-        List<WalletModel> wallets = Arrays.asList(btcWallet, usdtWallet);
+        List<WalletModel> walletModelList = Arrays.asList(btcWallet, usdtWallet);
 
-        walletMapper.insert(wallets); // 批量插入
+        walletMapper.insertBatch(walletModelList); // 批量插入
     }
 
 }

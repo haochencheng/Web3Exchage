@@ -1,0 +1,24 @@
+GET https://api.bybit.com/v5/market/kline?category=inverse&symbol=BTCUSD&interval=60&start=1670601600000&end=1670608800000
+retCode: 0,
+retMsg: "OK",
+result: {
+symbol: "BTCUSD",
+category: "inverse",
+list: [
+[
+"1670608800000",
+"17159",
+"17159.5",
+"17122",
+"17144",
+"7706758",
+"449.70959312"
+]
+]
+},
+retExtInfo: { },
+time: 1759129294355
+
+bybitapi
+PQYsxgb9ROGyU5z9XP
+Yg3MHJz6eZTW8U3IDGpx65Od4iGT5ONf41cn

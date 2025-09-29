@@ -13,7 +13,7 @@ public class WalletModel {
         @TableId(type = IdType.AUTO)
         private Long id;               // 主键ID
         private Long userId;           // 用户ID
-        private String currency;       // 币种，如 BTC, USDT
+        private String symbol;       // 币种，如 BTC, USDT
         private BigDecimal total;      // 总资产
         private BigDecimal available;  // 可用余额
         private BigDecimal reserved;   // 冻结/占用余额
